@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads · CorrectIP</title>
+<meta name="description" content="CorrectIP for Windows, macOS, Linux, Android and OpenWrt, and the correctip command.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://correctip.net/downloads.html">
+<link rel="alternate" hreflang="en" href="https://correctip.net/downloads.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://correctip.net/zh-hans/downloads.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://correctip.net/zh-hant/downloads.html">
+<link rel="alternate" hreflang="x-default" href="https://correctip.net/downloads.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./"><img src="img/icon.svg" alt="" width="28" height="28"><span class="name">CorrectIP</span></a>
+    <nav aria-label="Main">
+      <a class="wide" href="./#features">Features</a>
+      <a class="wide" href="./#apps">Apps</a>
+      <a class="mid" href="docs.html">Get started</a>
+      <a href="downloads.html">Downloads</a>
+      <a class="wide" href="https://github.com/imgk/correctip.net">GitHub</a>
+      <details class="lang">
+        <summary title="Language" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span></summary>
+        <ul>
+          <li><a href="downloads.html" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="zh-hans/downloads.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="zh-hant/downloads.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </details>
+      <button class="theme" id="theme" type="button" hidden>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="login" href="https://login.correctip.net/">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+<div class="wrap">
+
+<h1>Downloads</h1>
+<p>Version <span data-version>0.2.1</span>, <time data-date datetime="2026-12-31">31 December 2026</time>. Every app reads the same
+  configuration file; <a href="docs.html">Get started</a> shows how to make one with your own server, and
+  with an account on <a href="https://login.correctip.net/">our servers</a> the manager gives you one.
+  Your own server is built from <a href="https://github.com/imgk/correctip-server">its source</a>.</p>
+<p class="release">Every file and its checksum are on GitHub:
+  <a data-release href="https://github.com/imgk/correctip.net/releases/tag/v0.2.1">the release of version <span data-version>0.2.1</span></a>, with
+  <a class="dl" data-file="SHA256SUMS" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/SHA256SUMS">SHA256SUMS</a>.</p>
+
+<h2>Apps</h2>
+<p>Windows has two versions of the same app, Win32 and WinUI: choose one.</p>
+<table class="apps">
+  <tr><th>System</th><th>Download</th><th>What it is</th></tr>
+  <tr id="windows" data-system="windows"><td>Windows (Win32)</td>
+    <td><a class="dl" data-file="CorrectIP-windows-{v}-amd64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-windows-0.2.1-amd64.zip">64-bit (x64)</a> <span class="size" data-size="CorrectIP-windows-{v}-amd64.zip">8.0 MB</span><br>
+      <a class="dl" data-file="CorrectIP-windows-{v}-arm64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-windows-0.2.1-arm64.zip">ARM</a> <span class="size" data-size="CorrectIP-windows-{v}-arm64.zip">7.0 MB</span></td>
+    <td>The app and its background service in one program, <code>CorrectIP.exe</code>. <a href="guide/windows.html">How to set it up</a></td></tr>
+  <tr id="windows-winui" data-system="windows"><td>Windows (WinUI)</td>
+    <td><a class="dl" data-file="CorrectIP-winui-{v}-amd64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-winui-0.2.1-amd64.zip">64-bit (x64)</a> <span class="size" data-size="CorrectIP-winui-{v}-amd64.zip">14.4 MB</span><br>
+      <a class="dl" data-file="CorrectIP-winui-{v}-arm64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-winui-0.2.1-arm64.zip">ARM</a> <span class="size" data-size="CorrectIP-winui-{v}-arm64.zip">13.2 MB</span></td>
+    <td>Windows 11's look, light and dark: <code>CorrectIPGUI.exe</code> and the <code>correctip</code> command.
+      It needs Microsoft's Windows App Runtime 2.7 or later and opens Microsoft's download page when it
+      is missing. <a href="guide/windows.html">How to set it up</a></td></tr>
+  <tr id="macos"><td>macOS 13 or later</td>
+    <td><a class="dl" data-file="CorrectIP-macos-{v}-arm64.dmg" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-macos-0.2.1-arm64.dmg">Apple silicon</a> <span class="size" data-size="CorrectIP-macos-{v}-arm64.dmg">7.7 MB</span><br>
+      <a class="dl" data-file="CorrectIP-macos-{v}-amd64.dmg" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-macos-0.2.1-amd64.dmg">Intel</a> <span class="size" data-size="CorrectIP-macos-{v}-amd64.dmg">8.5 MB</span></td>
+    <td>The app, one disk image for each kind of Mac; drag it to Applications. Apple menu → About This Mac
+      shows which one yours is: a chip named Apple M… is Apple silicon. <a href="guide/macos.html">How to set it up</a></td></tr>
+  <tr id="linux" data-system="linux"><td>Debian 12, Ubuntu 22.04 or later</td>
+    <td><a class="dl" data-file="CorrectIP-linux-{v}-amd64.deb" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-amd64.deb">x86-64 (.deb)</a> <span class="size" data-size="CorrectIP-linux-{v}-amd64.deb">6.5 MB</span><br>
+      <a class="dl" data-file="CorrectIP-linux-{v}-arm64.deb" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-arm64.deb">ARM64 (.deb)</a> <span class="size" data-size="CorrectIP-linux-{v}-arm64.deb">5.6 MB</span></td>
+    <td>The app as a Debian package; the app then installs its daemon with <em>Install the Daemon…</em>. <a href="guide/linux.html">How to set it up</a></td></tr>
+  <tr id="linux-rpm" data-system="linux"><td>Fedora, RHEL, openSUSE</td>
+    <td><a class="dl" data-file="CorrectIP-linux-{v}-amd64.rpm" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-amd64.rpm">x86-64 (.rpm)</a> <span class="size" data-size="CorrectIP-linux-{v}-amd64.rpm">7.9 MB</span><br>
+      <a class="dl" data-file="CorrectIP-linux-{v}-arm64.rpm" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-arm64.rpm">ARM64 (.rpm)</a> <span class="size" data-size="CorrectIP-linux-{v}-arm64.rpm">6.8 MB</span></td>
+    <td>The app as an RPM package (GTK&nbsp;4.6 or later); the app then installs its daemon with <em>Install the Daemon…</em>. <a href="guide/linux.html">How to set it up</a></td></tr>
+  <tr id="linux-other"><td>Other Linux</td>
+    <td><a class="dl" data-file="CorrectIP-linux-{v}-amd64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-amd64.tar.gz">x86-64</a> <span class="size" data-size="CorrectIP-linux-{v}-amd64.tar.gz">8.7 MB</span><br>
+      <a class="dl" data-file="CorrectIP-linux-{v}-arm64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-arm64.tar.gz">ARM64</a> <span class="size" data-size="CorrectIP-linux-{v}-arm64.tar.gz">7.9 MB</span></td>
+    <td>The app (GTK&nbsp;4.6 or later) and the daemon; <code>install.sh</code> in the archive sets them up. <a href="guide/linux.html">How to set it up</a></td></tr>
+  <tr id="android"><td>Android 13 or later</td>
+    <td><a class="dl" data-file="CorrectIP-android-{v}-arm64-v8a.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-arm64-v8a.apk">ARM64 (most phones)</a> <span class="size" data-size="CorrectIP-android-{v}-arm64-v8a.apk">8.8 MB</span><br>
+      <a class="dl" data-file="CorrectIP-android-{v}-armeabi-v7a.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-armeabi-v7a.apk">ARM 32-bit</a> <span class="size" data-size="CorrectIP-android-{v}-armeabi-v7a.apk">7.1 MB</span><br>
+      <a class="dl" data-file="CorrectIP-android-{v}-x86_64.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-x86_64.apk">x86-64</a> <span class="size" data-size="CorrectIP-android-{v}-x86_64.apk">9.5 MB</span><br>
+      <a class="dl" data-file="CorrectIP-android-{v}-x86.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-x86.apk">x86</a> <span class="size" data-size="CorrectIP-android-{v}-x86.apk">9.9 MB</span></td>
+    <td>The app for phones and tablets. Most phones need ARM64; older ones ARM 32-bit. <a href="guide/android.html">How to set it up</a></td></tr>
+  <tr id="ios"><td>iPhone and iPad (iOS 17 or later)</td>
+    <td><a href="https://testflight.apple.com/join/egsgdpeS">TestFlight (beta)</a></td>
+    <td>A beta through Apple's TestFlight: install TestFlight from the App Store, then open this link on the iPhone or iPad. <a href="guide/iphone.html">How to set it up</a></td></tr>
+</table>
+
+<h2 id="command">The <code>correctip</code> command</h2>
+<p>The command-line client and daemon, for servers, scripts and routers: <a href="guide/command-line.html">how to use it</a>.</p>
+<table>
+  <tr><th>System</th><th>x86-64</th><th>ARM64</th></tr>
+  <tr><td>Linux</td>
+    <td><a class="dl" data-file="correctip-{v}-linux-amd64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-linux-amd64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-linux-amd64.tar.gz">8.1 MB</span></td>
+    <td><a class="dl" data-file="correctip-{v}-linux-arm64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-linux-arm64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-linux-arm64.tar.gz">7.3 MB</span></td></tr>
+  <tr><td>macOS</td>
+    <td><a class="dl" data-file="correctip-{v}-darwin-amd64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-darwin-amd64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-darwin-amd64.tar.gz">8.2 MB</span></td>
+    <td><a class="dl" data-file="correctip-{v}-darwin-arm64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-darwin-arm64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-darwin-arm64.tar.gz">7.6 MB</span></td></tr>
+  <tr><td>Windows</td>
+    <td><a class="dl" data-file="correctip-{v}-windows-amd64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-windows-amd64.zip">zip</a> <span class="size" data-size="correctip-{v}-windows-amd64.zip">8.5 MB</span></td>
+    <td><a class="dl" data-file="correctip-{v}-windows-arm64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-windows-arm64.zip">zip</a> <span class="size" data-size="correctip-{v}-windows-arm64.zip">7.5 MB</span></td></tr>
+</table>
+
+<h2 id="openwrt">OpenWrt</h2>
+<p>For OpenWrt 25.12: the <code>correctip</code> package (the program and its service), its LuCI page
+  <code>luci-app-correctip</code> and the page's Chinese texts. Each architecture is a package feed:
+  add it on the router once, and the router installs the packages and their updates itself. The
+  address names the router's own architecture (<code>/etc/apk/arch</code>). On the router, as root:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>feed=https://imgk.github.io/correctip.net/openwrt/$(cat /etc/apk/arch)
+wget -O /etc/apk/keys/correctip.pem $feed/correctip.pem
+echo $feed/packages.adb &gt;&gt; /etc/apk/repositories.d/customfeeds.list
+apk update
+apk add correctip luci-app-correctip</code></pre></div>
+<p>For the LuCI page in Chinese, add <code>luci-i18n-correctip-zh-cn</code> or
+  <code>luci-i18n-correctip-zh-tw</code>. Later versions come with <code>apk upgrade</code> or LuCI's
+  <em>Software</em> page. Tested so far on virtual routers: <code>aarch64_generic</code> and <code>x86_64</code>.
+  <a href="guide/openwrt.html">How to set it up</a>.</p>
+<table>
+  <thead><tr><th>Architecture</th><th>Routers</th></tr></thead>
+  <tbody>
+    <tr><td><code>aarch64_cortex-a53</code></td><td>MediaTek Filogic (MT7981, MT7986, MT7988)</td></tr>
+    <tr><td><code>aarch64_cortex-a72</code></td><td>Raspberry Pi 4 and 400, Compute Module 4 (BCM2711)</td></tr>
+    <tr><td><code>aarch64_generic</code></td><td>64-bit ARM: Rockchip boards, ARM virtual machines</td></tr>
+    <tr><td><code>x86_64</code></td><td>PCs, mini PCs and virtual machines with an Intel or AMD processor</td></tr>
+  </tbody>
+</table>
+
+<h2 id="first-time">Opening the apps the first time</h2>
+<p>The apps downloaded here are not signed by Apple or Microsoft yet, so the system asks before it opens them.
+  Check the file's SHA-256 against SHA256SUMS first.</p>
+<ul>
+  <li><strong>macOS:</strong> open the disk image and drag CorrectIP to Applications. The first time,
+    Control-click the app and choose <em>Open</em>, then <em>Open</em> again; or open it once, then
+    choose <em>Open Anyway</em> in System Settings → Privacy &amp; Security.</li>
+  <li><strong>Windows:</strong> unzip the file and run <code>CorrectIP.exe</code> (Win32) or
+    <code>CorrectIPGUI.exe</code> (WinUI). If SmartScreen says
+    "Windows protected your PC", choose <em>More info</em>, then <em>Run anyway</em>.</li>
+  <li><strong>Android:</strong> open the APK and allow installing apps from the browser or file manager
+    you opened it with, when Android asks.</li>
+  <li><strong>Debian, Ubuntu:</strong> in the folder of the download, run
+    <code>sudo apt install ./CorrectIP-linux-<span data-version>0.2.1</span>-amd64.deb</code> (or <code>-arm64.deb</code>), then start
+    CorrectIP.</li>
+  <li><strong>Fedora, RHEL:</strong> in the folder of the download, run
+    <code>sudo dnf install ./CorrectIP-linux-<span data-version>0.2.1</span>-amd64.rpm</code> (or <code>-arm64.rpm</code>;
+    on openSUSE, <code>sudo zypper install --allow-unsigned-rpm</code> with the same file), then start CorrectIP.</li>
+  <li><strong>Other Linux:</strong> unpack the archive and run <code>./install.sh</code>.</li>
+</ul>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CorrectIP</span>
+    <a href="./">Home</a>
+    <a href="https://github.com/imgk/correctip.net/releases">GitHub releases</a>
+    <a href="https://github.com/imgk/correctip-server">Server source</a>
+    <a href="https://github.com/imgk/correctip-client">Client source</a>
+    <a href="https://www.rfc-editor.org/rfc/rfc9484">RFC 9484</a>
+    <a href="https://caddyserver.com">Caddy</a>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

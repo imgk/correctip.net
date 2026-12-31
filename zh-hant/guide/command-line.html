@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>correctip 指令 · CorrectIP</title>
+<meta name="description" content="在 Linux、macOS 和 Windows 上從命令列執行 CorrectIP 通道，可以使用常駐程式，也可以不用。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://correctip.net/zh-hant/guide/command-line.html">
+<link rel="alternate" hreflang="en" href="https://correctip.net/guide/command-line.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://correctip.net/zh-hans/guide/command-line.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://correctip.net/zh-hant/guide/command-line.html">
+<link rel="alternate" hreflang="x-default" href="https://correctip.net/guide/command-line.html">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../"><img src="../../img/icon.svg" alt="" width="28" height="28"><span class="name">CorrectIP</span></a>
+    <nav aria-label="主選單">
+      <a class="wide" href="../#features">功能</a>
+      <a class="wide" href="../#apps">應用程式</a>
+      <a class="mid" href="../docs.html">快速入門</a>
+      <a href="../downloads.html">下載</a>
+      <a class="wide" href="https://github.com/imgk/correctip.net">GitHub</a>
+      <details class="lang">
+        <summary title="語言" aria-label="語言：繁體中文"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>繁體中文</span></summary>
+        <ul>
+          <li><a href="../../guide/command-line.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="../../zh-hans/guide/command-line.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="command-line.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+        </ul>
+      </details>
+      <button class="theme" id="theme" type="button" hidden>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="login" href="https://login.correctip.net/">登入</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc guide">
+<div class="wrap">
+
+<p class="crumbs"><a href="../docs.html">快速入門</a></p>
+<h1><code>correctip</code> 指令</h1>
+<p class="lead">與應用程式相同的用戶端，做成一個程式，供伺服器、指令碼和 SSH 工作階段使用：從檔案執行通道，或在終端機裡控制常駐程式。</p>
+<div class="code"><pre><code>sudo correctip home.conf          # 從檔案執行一條通道，直到按 Ctrl-C
+correctip status                  # 使用常駐程式時：各通道的狀態
+correctip diag doctor home.conf   # 從這裡檢查伺服器</code></pre></div>
+<nav class="toc" aria-label="本頁內容">
+  <ol>
+    <li><a href="#install">安裝</a></li>
+    <li><a href="#run">執行通道</a></li>
+    <li><a href="#rules">哪些流量經過通道</a></li>
+    <li><a href="#daemon">使用常駐程式</a></li>
+    <li><a href="#trouble">連不上時</a></li>
+  </ol>
+</nav>
+
+<h2 id="install">1. 安裝</h2>
+<p>在<a href="../downloads.html#command">下載</a>頁面，下載適合你系統的壓縮檔。在 Linux 和 macOS 上，解壓縮後把程式放到你的 PATH 中：</p>
+<div class="code"><button class="copy" type="button">複製</button><pre><code>tar xzf correctip-<span data-version>0.2.1</span>-linux-amd64.tar.gz
+sudo install correctip-<span data-version>0.2.1</span>-linux-amd64/correctip /usr/local/bin/</code></pre></div>
+<p>在 Windows 上，解壓縮後在以系統管理員身分開啟的命令提示字元中執行 <code>correctip.exe</code>。通道需要 root（或系統管理員）權限：它會建立網路裝置及其路由。</p>
+
+<h2 id="run">2. 執行通道</h2>
+<p>通道的設定是一個小檔案；如果你自己執行伺服器，<code>correctip-server setup</code> 會為每台裝置輸出一份（見<a href="../docs.html#server">你自己的伺服器</a>）。</p>
+<div class="code"><button class="copy" type="button">複製</button><pre><code>[Server]
+URL = https://vpn.example.com
+Client = laptop
+Password = s3cret</code></pre></div>
+<p>然後 <code>sudo correctip home.conf</code> 會連線並維持通道，直到按 Ctrl-C。檔名（去掉 <code>.conf</code>）就是通道的名稱，在 Linux 和 Windows 上也是它的裝置名稱。指定多個檔案即可執行多條通道，連到多台伺服器：<code>sudo correctip home.conf lab.conf</code>。</p>
+<ul>
+  <li>密碼取自檔案中的 <code>Password</code>，否則取自 <code>$CORRECTIP_PASSWORD</code>，否則會提示輸入。含有密碼的檔案應只允許其擁有者讀取。</li>
+  <li>預設情況下，用戶端會同時嘗試 HTTP/3 和 HTTP/2，使用先連上的那個；<code>Transport = h3</code>（或 <code>h2</code>、<code>h1</code>）指定其中一個。</li>
+  <li>如果連線中斷，裝置及其路由仍會保留，流量會被丟棄，直到重新連上。停止時會移除它們。</li>
+  <li>結束狀態 3 表示伺服器連續三次像一般網站一樣回應：網址、用戶端名稱或密碼有誤。</li>
+</ul>
+
+<h2 id="rules">哪些流量經過通道</h2>
+<p>設定旁邊的規則檔（<code>home.conf</code> 旁邊的 <code>home.rule</code>）說明哪些流量經過通道（<code>proxy</code>）、哪些直接出去（<code>direct</code>），每行一個前綴；包含該目的地的最長前綴優先，最後一行是預設規則：</p>
+<div class="code"><button class="copy" type="button">複製</button><pre><code>10.20.0.0/16, proxy
+192.0.2.7, direct
+all, direct</code></pre></div>
+<p>沒有規則檔時，私有位址範圍直連；如果伺服器路由所有流量，其餘流量經過通道，否則直連。伺服器通告的路由限制了能經過通道的範圍：超出範圍的規則會被封鎖，並在記錄中給出警告。</p>
+
+<h2 id="daemon">使用常駐程式</h2>
+<p><code>correctip -daemon</code> 保管設定（Linux 和 macOS 上是 <code>/etc/correctip</code>），執行通道，並透過本機通訊端接受控制：桌面應用程式安裝的就是它。在 Windows 上，在系統管理員命令提示字元中執行 <code>correctip.exe -daemon -install</code>，把它安裝為 <code>correctip</code> 服務。常駐程式執行時，以 root 或其群組成員的身分：</p>
+<table>
+  <tr><th>指令</th><th>作用</th></tr>
+  <tr><td><code>correctip status</code></td><td>各通道的狀態；<code>-json</code> 供指令碼使用。</td></tr>
+  <tr><td><code>correctip tui</code></td><td>終端機裡的應用程式視窗：連線、編輯、匯入、規則和記錄。也可以透過 SSH 使用。</td></tr>
+  <tr><td><code>correctip web</code></td><td>瀏覽器裡的同一個視窗，使用本機位址和一次性金鑰。從另一台電腦，透過 SSH 通道（<code>ssh -L</code>）存取。</td></tr>
+  <tr><td><code>correctip logs -f</code></td><td>持續顯示記錄。</td></tr>
+  <tr><td><code>correctip connections</code></td><td>此刻經過通道的連線。</td></tr>
+  <tr><td><code>correctip ping PEER</code></td><td>依名稱或位址 ping 網路中的另一台裝置。</td></tr>
+  <tr><td><code>correctip netcheck</code></td><td>在通道之外檢查這個網路。</td></tr>
+  <tr><td><code>correctip lockdown off</code></td><td>解除通道的鎖定，用於被卡住的機器。</td></tr>
+</table>
+
+<h2 id="trouble">連不上時</h2>
+<p><code>correctip diag</code> 不需要常駐程式、root 或通道，就能從這台機器檢查伺服器，並用錯誤代碼指出問題所在：</p>
+<div class="code"><button class="copy" type="button">複製</button><pre><code>correctip diag doctor home.conf</code></pre></div>
+<p><a href="../diag.html">診斷連線</a>說明了它的檢查項目和每個代碼。通道執行時，<code>-v</code> 會輸出更多記錄。</p>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CorrectIP</span>
+    <a href="../">首頁</a>
+    <a href="https://github.com/imgk/correctip.net/releases">GitHub 發行版本</a>
+    <a href="https://github.com/imgk/correctip-server">伺服器原始碼</a>
+    <a href="https://github.com/imgk/correctip-client">用戶端原始碼</a>
+    <a href="https://www.rfc-editor.org/rfc/rfc9484">RFC 9484</a>
+    <a href="https://caddyserver.com">Caddy</a>
+  </div>
+</footer>
+
+<script src="../../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下載 · CorrectIP</title>
+<meta name="description" content="適用於 Windows、macOS、Linux、Android 與 OpenWrt 的 CorrectIP，以及 correctip 指令。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://correctip.net/zh-hant/downloads.html">
+<link rel="alternate" hreflang="en" href="https://correctip.net/downloads.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://correctip.net/zh-hans/downloads.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://correctip.net/zh-hant/downloads.html">
+<link rel="alternate" hreflang="x-default" href="https://correctip.net/downloads.html">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./"><img src="../img/icon.svg" alt="" width="28" height="28"><span class="name">CorrectIP</span></a>
+    <nav aria-label="主選單">
+      <a class="wide" href="./#features">功能</a>
+      <a class="wide" href="./#apps">應用程式</a>
+      <a class="mid" href="docs.html">快速入門</a>
+      <a href="downloads.html">下載</a>
+      <a class="wide" href="https://github.com/imgk/correctip.net">GitHub</a>
+      <details class="lang">
+        <summary title="語言" aria-label="語言：繁體中文"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>繁體中文</span></summary>
+        <ul>
+          <li><a href="../downloads.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="../zh-hans/downloads.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="downloads.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+        </ul>
+      </details>
+      <button class="theme" id="theme" type="button" hidden>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="login" href="https://login.correctip.net/">登入</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+<div class="wrap">
+
+<h1>下載</h1>
+<p>版本 <span data-version>0.2.1</span>，<time data-date datetime="2026-12-31">2026年12月31日</time>。所有應用程式讀取同一種設定檔；<a href="docs.html">快速入門</a>說明如何用你自己的伺服器產生設定檔；如果在<a href="https://login.correctip.net/">我們的伺服器</a>上有帳號，管理器會為你提供設定檔。你自己的伺服器從<a href="https://github.com/imgk/correctip-server">原始碼</a>建置。</p>
+<p class="release">所有檔案及其校驗和都在 GitHub 上：<a data-release href="https://github.com/imgk/correctip.net/releases/tag/v0.2.1">版本 <span data-version>0.2.1</span> 的發行頁面</a>，附
+  <a class="dl" data-file="SHA256SUMS" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/SHA256SUMS">SHA256SUMS</a>。</p>
+
+<h2>應用程式</h2>
+<p>Windows 版有同一應用程式的兩個版本：Win32 與 WinUI，任選其一。</p>
+<table class="apps">
+  <tr><th>系統</th><th>下載</th><th>說明</th></tr>
+  <tr id="windows" data-system="windows"><td>Windows（Win32）</td>
+    <td><a class="dl" data-file="CorrectIP-windows-{v}-amd64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-windows-0.2.1-amd64.zip">64 位元（x64）</a> <span class="size" data-size="CorrectIP-windows-{v}-amd64.zip">8.0 MB</span><br>
+      <a class="dl" data-file="CorrectIP-windows-{v}-arm64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-windows-0.2.1-arm64.zip">ARM</a> <span class="size" data-size="CorrectIP-windows-{v}-arm64.zip">7.0 MB</span></td>
+    <td>應用程式及其背景服務整合在一個程式中：<code>CorrectIP.exe</code>。<a href="guide/windows.html">設定方式</a></td></tr>
+  <tr id="windows-winui" data-system="windows"><td>Windows（WinUI）</td>
+    <td><a class="dl" data-file="CorrectIP-winui-{v}-amd64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-winui-0.2.1-amd64.zip">64 位元（x64）</a> <span class="size" data-size="CorrectIP-winui-{v}-amd64.zip">14.4 MB</span><br>
+      <a class="dl" data-file="CorrectIP-winui-{v}-arm64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-winui-0.2.1-arm64.zip">ARM</a> <span class="size" data-size="CorrectIP-winui-{v}-arm64.zip">13.2 MB</span></td>
+    <td>Windows 11 的外觀，支援淺色與深色：<code>CorrectIPGUI.exe</code> 與 <code>correctip</code> 指令。需要微軟的 Windows App Runtime 2.7 或更新版本，缺少時會開啟微軟的下載頁面。<a href="guide/windows.html">設定方式</a></td></tr>
+  <tr id="macos"><td>macOS 13 或更新版本</td>
+    <td><a class="dl" data-file="CorrectIP-macos-{v}-arm64.dmg" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-macos-0.2.1-arm64.dmg">Apple 晶片</a> <span class="size" data-size="CorrectIP-macos-{v}-arm64.dmg">7.7 MB</span><br>
+      <a class="dl" data-file="CorrectIP-macos-{v}-amd64.dmg" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-macos-0.2.1-amd64.dmg">Intel</a> <span class="size" data-size="CorrectIP-macos-{v}-amd64.dmg">8.5 MB</span></td>
+    <td>應用程式，每種 Mac 各一個磁碟映像檔；把它拖到「應用程式」資料夾。蘋果選單 →「關於這台 Mac」會顯示你的 Mac 是哪一種：晶片名稱為 Apple M… 的就是 Apple 晶片。<a href="guide/macos.html">設定方式</a></td></tr>
+  <tr id="linux" data-system="linux"><td>Debian 12、Ubuntu 22.04 或更新版本</td>
+    <td><a class="dl" data-file="CorrectIP-linux-{v}-amd64.deb" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-amd64.deb">x86-64（.deb）</a> <span class="size" data-size="CorrectIP-linux-{v}-amd64.deb">6.5 MB</span><br>
+      <a class="dl" data-file="CorrectIP-linux-{v}-arm64.deb" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-arm64.deb">ARM64（.deb）</a> <span class="size" data-size="CorrectIP-linux-{v}-arm64.deb">5.6 MB</span></td>
+    <td>以 Debian 套件形式提供的應用程式；之後由應用程式透過<em>安裝常駐程式…</em>安裝其常駐程式。<a href="guide/linux.html">設定方式</a></td></tr>
+  <tr id="linux-rpm" data-system="linux"><td>Fedora、RHEL、openSUSE</td>
+    <td><a class="dl" data-file="CorrectIP-linux-{v}-amd64.rpm" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-amd64.rpm">x86-64（.rpm）</a> <span class="size" data-size="CorrectIP-linux-{v}-amd64.rpm">7.9 MB</span><br>
+      <a class="dl" data-file="CorrectIP-linux-{v}-arm64.rpm" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-arm64.rpm">ARM64（.rpm）</a> <span class="size" data-size="CorrectIP-linux-{v}-arm64.rpm">6.8 MB</span></td>
+    <td>以 RPM 套件形式提供的應用程式（需要 GTK&nbsp;4.6 或更新版本）；之後由應用程式透過<em>安裝常駐程式…</em>安裝其常駐程式。<a href="guide/linux.html">設定方式</a></td></tr>
+  <tr id="linux-other"><td>其他 Linux</td>
+    <td><a class="dl" data-file="CorrectIP-linux-{v}-amd64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-amd64.tar.gz">x86-64</a> <span class="size" data-size="CorrectIP-linux-{v}-amd64.tar.gz">8.7 MB</span><br>
+      <a class="dl" data-file="CorrectIP-linux-{v}-arm64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-linux-0.2.1-arm64.tar.gz">ARM64</a> <span class="size" data-size="CorrectIP-linux-{v}-arm64.tar.gz">7.9 MB</span></td>
+    <td>應用程式（需要 GTK&nbsp;4.6 或更新版本）與常駐程式；壓縮檔中的 <code>install.sh</code> 負責安裝。<a href="guide/linux.html">設定方式</a></td></tr>
+  <tr id="android"><td>Android 13 或更新版本</td>
+    <td><a class="dl" data-file="CorrectIP-android-{v}-arm64-v8a.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-arm64-v8a.apk">ARM64（大多數手機）</a> <span class="size" data-size="CorrectIP-android-{v}-arm64-v8a.apk">8.8 MB</span><br>
+      <a class="dl" data-file="CorrectIP-android-{v}-armeabi-v7a.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-armeabi-v7a.apk">ARM 32 位元</a> <span class="size" data-size="CorrectIP-android-{v}-armeabi-v7a.apk">7.1 MB</span><br>
+      <a class="dl" data-file="CorrectIP-android-{v}-x86_64.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-x86_64.apk">x86-64</a> <span class="size" data-size="CorrectIP-android-{v}-x86_64.apk">9.5 MB</span><br>
+      <a class="dl" data-file="CorrectIP-android-{v}-x86.apk" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/CorrectIP-android-0.2.1-x86.apk">x86</a> <span class="size" data-size="CorrectIP-android-{v}-x86.apk">9.9 MB</span></td>
+    <td>適用於手機與平板的應用程式。大多數手機需要 ARM64；較舊的手機需要 ARM 32 位元。<a href="guide/android.html">設定方式</a></td></tr>
+  <tr id="ios"><td>iPhone 與 iPad（iOS 17 或更新版本）</td>
+    <td><a href="https://testflight.apple.com/join/egsgdpeS">TestFlight（測試版）</a></td>
+    <td>透過 Apple 的 TestFlight 提供的測試版：先從 App Store 安裝 TestFlight，再於 iPhone 或 iPad 上開啟此連結。<a href="guide/iphone.html">設定方式</a></td></tr>
+</table>
+
+<h2 id="command"><code>correctip</code> 指令</h2>
+<p>命令列用戶端與常駐程式，適用於伺服器、指令碼與路由器：<a href="guide/command-line.html">使用方式</a>。</p>
+<table>
+  <tr><th>系統</th><th>x86-64</th><th>ARM64</th></tr>
+  <tr><td>Linux</td>
+    <td><a class="dl" data-file="correctip-{v}-linux-amd64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-linux-amd64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-linux-amd64.tar.gz">8.1 MB</span></td>
+    <td><a class="dl" data-file="correctip-{v}-linux-arm64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-linux-arm64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-linux-arm64.tar.gz">7.3 MB</span></td></tr>
+  <tr><td>macOS</td>
+    <td><a class="dl" data-file="correctip-{v}-darwin-amd64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-darwin-amd64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-darwin-amd64.tar.gz">8.2 MB</span></td>
+    <td><a class="dl" data-file="correctip-{v}-darwin-arm64.tar.gz" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-darwin-arm64.tar.gz">tar.gz</a> <span class="size" data-size="correctip-{v}-darwin-arm64.tar.gz">7.6 MB</span></td></tr>
+  <tr><td>Windows</td>
+    <td><a class="dl" data-file="correctip-{v}-windows-amd64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-windows-amd64.zip">zip</a> <span class="size" data-size="correctip-{v}-windows-amd64.zip">8.5 MB</span></td>
+    <td><a class="dl" data-file="correctip-{v}-windows-arm64.zip" href="https://github.com/imgk/correctip.net/releases/download/v0.2.1/correctip-0.2.1-windows-arm64.zip">zip</a> <span class="size" data-size="correctip-{v}-windows-arm64.zip">7.5 MB</span></td></tr>
+</table>
+
+<h2 id="openwrt">OpenWrt</h2>
+<p>適用於 OpenWrt 25.12：<code>correctip</code> 套件（程式及其服務）、它的 LuCI 頁面 <code>luci-app-correctip</code>，以及該頁面的中文文字。每個架構對應一個套件來源：在路由器上新增一次，之後路由器會自行安裝這些套件及其更新。網址中包含路由器自己的架構（<code>/etc/apk/arch</code>）。在路由器上以 root 身分執行：</p>
+<div class="code"><button class="copy" type="button">複製</button><pre><code>feed=https://imgk.github.io/correctip.net/openwrt/$(cat /etc/apk/arch)
+wget -O /etc/apk/keys/correctip.pem $feed/correctip.pem
+echo $feed/packages.adb &gt;&gt; /etc/apk/repositories.d/customfeeds.list
+apk update
+apk add correctip luci-app-correctip</code></pre></div>
+<p>如需中文的 LuCI 頁面，請再新增 <code>luci-i18n-correctip-zh-tw</code>（繁體）或 <code>luci-i18n-correctip-zh-cn</code>（簡體）。之後的版本透過 <code>apk upgrade</code> 或 LuCI 的<em>軟體</em>頁面取得。目前已在虛擬路由器上測試：<code>aarch64_generic</code> 與 <code>x86_64</code>。<a href="guide/openwrt.html">設定方式</a>。</p>
+<table>
+  <thead><tr><th>架構</th><th>路由器</th></tr></thead>
+  <tbody>
+    <tr><td><code>aarch64_cortex-a53</code></td><td>MediaTek Filogic（MT7981、MT7986、MT7988）</td></tr>
+    <tr><td><code>aarch64_cortex-a72</code></td><td>Raspberry Pi 4 與 400、Compute Module 4（BCM2711）</td></tr>
+    <tr><td><code>aarch64_generic</code></td><td>64 位元 ARM：Rockchip 開發板、ARM 虛擬機器</td></tr>
+    <tr><td><code>x86_64</code></td><td>採用 Intel 或 AMD 處理器的電腦、迷你電腦與虛擬機器</td></tr>
+  </tbody>
+</table>
+
+<h2 id="first-time">首次開啟應用程式</h2>
+<p>此處下載的應用程式尚未經過蘋果或微軟簽署，所以系統在開啟前會先詢問。請先對照 SHA256SUMS 核對檔案的 SHA-256。</p>
+<ul>
+  <li><strong>macOS：</strong>開啟磁碟映像檔，把 CorrectIP 拖到「應用程式」資料夾。第一次開啟時，按住 Control 鍵並按一下該應用程式，選擇<em>打開</em>，然後再按一次<em>打開</em>；或者先開啟一次，再到「系統設定」→「隱私權與安全性」中選擇<em>強制打開</em>。</li>
+  <li><strong>Windows：</strong>解壓縮檔案，執行 <code>CorrectIP.exe</code>（Win32）或 <code>CorrectIPGUI.exe</code>（WinUI）。如果 SmartScreen 顯示「Windows 已保護您的電腦」，請選擇<em>其他資訊</em>，然後選擇<em>仍要執行</em>。</li>
+  <li><strong>Android：</strong>開啟 APK，當 Android 詢問時，允許從你用來開啟它的瀏覽器或檔案管理器安裝應用程式。</li>
+  <li><strong>Debian、Ubuntu：</strong>在下載檔案所在的資料夾中執行 <code>sudo apt install ./CorrectIP-linux-<span data-version>0.2.1</span>-amd64.deb</code>（或 <code>-arm64.deb</code>），然後啟動 CorrectIP。</li>
+  <li><strong>Fedora、RHEL：</strong>在下載檔案所在的資料夾中執行 <code>sudo dnf install ./CorrectIP-linux-<span data-version>0.2.1</span>-amd64.rpm</code>（或 <code>-arm64.rpm</code>；在 openSUSE 上，對同一檔案使用 <code>sudo zypper install --allow-unsigned-rpm</code>），然後啟動 CorrectIP。</li>
+  <li><strong>其他 Linux：</strong>解壓縮壓縮檔並執行 <code>./install.sh</code>。</li>
+</ul>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CorrectIP</span>
+    <a href="./">首頁</a>
+    <a href="https://github.com/imgk/correctip.net/releases">GitHub 發行版本</a>
+    <a href="https://github.com/imgk/correctip-server">伺服器原始碼</a>
+    <a href="https://github.com/imgk/correctip-client">用戶端原始碼</a>
+    <a href="https://www.rfc-editor.org/rfc/rfc9484">RFC 9484</a>
+    <a href="https://caddyserver.com">Caddy</a>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

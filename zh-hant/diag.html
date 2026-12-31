@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>診斷連線 · CorrectIP</title>
+<meta name="description" content="correctip diag：從你的電腦檢查 CorrectIP 伺服器，以及它每個錯誤代碼的意義。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://correctip.net/zh-hant/diag.html">
+<link rel="alternate" hreflang="en" href="https://correctip.net/diag.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://correctip.net/zh-hans/diag.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://correctip.net/zh-hant/diag.html">
+<link rel="alternate" hreflang="x-default" href="https://correctip.net/diag.html">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./"><img src="../img/icon.svg" alt="" width="28" height="28"><span class="name">CorrectIP</span></a>
+    <nav aria-label="主選單">
+      <a class="wide" href="./#features">功能</a>
+      <a class="wide" href="./#apps">應用程式</a>
+      <a class="mid" href="docs.html">快速入門</a>
+      <a href="downloads.html">下載</a>
+      <a class="wide" href="https://github.com/imgk/correctip.net">GitHub</a>
+      <details class="lang">
+        <summary title="語言" aria-label="語言：繁體中文"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>繁體中文</span></summary>
+        <ul>
+          <li><a href="../diag.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="../zh-hans/diag.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="diag.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+        </ul>
+      </details>
+      <button class="theme" id="theme" type="button" hidden>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="login" href="https://login.correctip.net/">登入</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+<div class="wrap">
+
+<h1>診斷連線</h1>
+<p><code>correctip diag</code> 從你的電腦檢查伺服器，可在建立通道之前或不使用通道時執行：不需要常駐程式，不需要 root，也不會變更電腦上的任何東西。它以錯誤代碼指出問題所在，每個代碼在下方都有一節說明。它是<a href="downloads.html#command">下載</a>頁面上 <code>correctip</code> 指令的一部分，也包含在開源<a href="https://github.com/imgk/correctip-client">用戶端</a>中。</p>
+<div class="code"><button class="copy" type="button">複製</button><pre><code>correctip diag doctor laptop.conf
+correctip diag probe vpn.example.com
+correctip diag mtu https://vpn.example.com/home --json</code></pre></div>
+<p>伺服器可以是主機名稱、<code>host:port</code>、<code>https://</code> 網址，或裝置的設定檔：此時會檢查它的每個網址，經由它的 <code>BindInterface</code>，並使用它的 CA。</p>
+
+<h2>檢查項目</h2>
+<table>
+  <tr><th>檢查</th><th>作用</th></tr>
+  <tr><td><code>probe</code></td><td>查詢網域名稱，進行 QUIC 交握（基於 UDP 的 HTTP/3）與基於 TCP 的 TLS 交握，檢查憑證，並讀取伺服器為 CONNECT-IP 提供的功能：Extended CONNECT 與資料包。除非加上 <code>--connect</code>，否則不送出請求。</td></tr>
+  <tr><td><code>mtu</code></td><td>追蹤 QUIC 的路徑 MTU 探索，最長 10 秒：從這裡出發，通道的資料包能承載的最大 IP 封包，以及應設定的 MTU 與 TCP MSS。</td></tr>
+  <tr><td><code>path</code></td><td>到伺服器的來回時間與封包遺失：取樣 20 次，經由 QUIC；UDP 不通時經由 TCP。</td></tr>
+  <tr><td><code>doctor</code></td><td>以上三項，依此順序。</td></tr>
+  <tr><td><code>codes</code></td><td>列出錯誤代碼、意義與處理方式。</td></tr>
+</table>
+<p>使用設定檔時，<code>probe --connect</code> 會像應用程式一樣以該裝置的身分登入，並立即關閉工作階段。若該裝置自己的工作階段正在連線，伺服器會以這次登入取代它（它會在幾秒內重新連線），所以指令會先詢問；<code>-y</code> 則不詢問直接繼續。使用網址時，<code>--connect</code> 會向另一台伺服器送出一個 CONNECT-IP 請求，可搭配 <code>--path</code> 與 <code>--auth-header</code>。</p>
+
+<h2>輸出說明</h2>
+<p>每項檢查的結果為 <em>ok</em>、<em>warn</em>、<em>fail</em> 或 <em>unknown</em>（無法判斷，例如沒有 HTTP/3 時）。結束代碼為 0 表示一切正常，1 表示有降級（用戶端仍能連線，可能較慢），2 表示失敗或指令列有誤。<code>--json</code> 以 JSON 輸出報告，每個網址一個物件，每個代碼的說明連結在 <code>docs</code> 中。本機與私有位址、網路介面名稱以及憑證中的網域名稱預設不顯示，除非使用 <code>--redact=false</code>；密碼從不出現。</p>
+<table>
+  <tr><th>參數</th><th>意義</th></tr>
+  <tr><td><code>--json</code></td><td>以 JSON 輸出。</td></tr>
+  <tr><td><code>--timeout 5s</code></td><td>每一步允許的時間。</td></tr>
+  <tr><td><code>--ca-file FILE</code></td><td>要信任的 CA 憑證，用於使用自有 CA 的伺服器。</td></tr>
+  <tr><td><code>--sni NAME</code></td><td>要送出並驗證的 TLS 伺服器名稱。</td></tr>
+  <tr><td><code>--alpn h3,h2,http/1.1</code></td><td>要嘗試的通訊協定。</td></tr>
+  <tr><td><code>--force-fallback</code></td><td>略過 QUIC：只用 TCP。</td></tr>
+  <tr><td><code>--insecure</code></td><td>不驗證憑證：僅供測試，並會列為風險。</td></tr>
+  <tr><td><code>--count 20</code>, <code>--interval 200ms</code></td><td><code>path</code> 的取樣。</td></tr>
+  <tr><td><code>-v</code></td><td>顯示每一步的數據。</td></tr>
+</table>
+<p>未指定的參數取自對應的環境變數：<code>CORRECTIP_DIAG_TIMEOUT=10s</code> 對應 <code>--timeout</code>。<code>correctip diag probe -h</code> 列出所有參數。</p>
+
+<h2>錯誤代碼</h2>
+<h3 id="DNS_RESOLVE_FAILED"><code>DNS_RESOLVE_FAILED</code></h3>
+<p>在這裡查不到伺服器網域名稱的 A 或 AAAA 記錄，或查詢逾時。</p>
+<p><strong>處理方式：</strong>檢查 DNS 解析：可能有其他 VPN 或分割 DNS 在解析這個網域名稱。也可以用伺服器的位址檢查，並將 <code>--sni</code> 設為它的網域名稱。</p>
+
+<h3 id="UDP_443_BLOCKED"><code>UDP_443_BLOCKED</code></h3>
+<p>沒有 HTTP/3 回應：基於 UDP 的 QUIC 沒有收到回應，或伺服器不提供 HTTP/3。TCP 可能仍然可用。</p>
+<p><strong>處理方式：</strong>在防火牆或 NAT 上允許連到伺服器連接埠的 UDP，或在設定中設定 <code>Transport = h2</code>：用戶端隨後會使用基於 TCP 的 HTTP/2。</p>
+
+<h3 id="TCP_443_BLOCKED"><code>TCP_443_BLOCKED</code></h3>
+<p>HTTP/3 可用，但基於 TCP 的 TLS 沒有回應。</p>
+<p><strong>處理方式：</strong>允許連到伺服器連接埠的 TCP：UDP 被封鎖時，用戶端會改用基於 TCP 的 HTTP/2。在此期間 HTTP/3 仍可使用。</p>
+
+<h3 id="UNREACHABLE"><code>UNREACHABLE</code></h3>
+<p>基於 UDP 的 QUIC 與 TCP 都無法連到伺服器。</p>
+<p><strong>處理方式：</strong>檢查位址與連接埠、伺服器是否正在執行，以及途中是否有防火牆同時阻擋了兩者。</p>
+
+<h3 id="TLS_HANDSHAKE_FAILED"><code>TLS_HANDSHAKE_FAILED</code></h3>
+<p>憑證（憑證鏈、網域名稱或有效期限）、ALPN 或 SNI 驗證失敗。</p>
+<p><strong>處理方式：</strong>對於使用自有 CA 的伺服器，請使用 <code>--ca-file</code>（在設定中：<code>CA = file</code>）。修正不相符的網域名稱，或用 <code>--sni</code> 試試其他名稱。<code>--insecure</code> 僅供測試。</p>
+
+<h3 id="MASQUE_NO_DATAGRAM"><code>MASQUE_NO_DATAGRAM</code></h3>
+<p>HTTP/3 有回應，但 QUIC 或 HTTP/3 資料包未開啟，因此基於 HTTP/3 的 CONNECT-IP 無法承載封包。</p>
+<p><strong>處理方式：</strong>在邊緣代理或 CDN 以及伺服器上開啟 QUIC DATAGRAM 支援。在此之前，用戶端會使用 HTTP/2。</p>
+
+<h3 id="CAPSULE_UNSUPPORTED"><code>CAPSULE_UNSUPPORTED</code></h3>
+<p>伺服器不接受 CONNECT-IP：它不提供 Extended CONNECT，或拒絕了請求。CorrectIP 伺服器對錯誤的網址、使用者或密碼，會像一般網站一樣回應。</p>
+<p><strong>處理方式：</strong>檢查網址（包括網路的路徑）、使用者與密碼。對於其他伺服器，檢查它的 CONNECT-IP 路徑（<code>--path</code>）與認證資訊（<code>--auth-header</code>）。</p>
+
+<h3 id="MTU_BLACKHOLE"><code>MTU_BLACKHOLE</code></h3>
+<p>路徑能承載的封包比通道的小：較大的封包被丟棄，且沒有「封包過大」的回應。</p>
+<p><strong>處理方式：</strong>在設定中設定 <code>MTU = &lt;recommended_tun_mtu&gt;</code>，或 <code>Transport = h2</code>（TCP 沒有這種限制）。使用 HTTP/3 時，用戶端已將 TCP 的 MSS 限制在能容納的大小。</p>
+
+<h3 id="RATE_LIMITED"><code>RATE_LIMITED</code></h3>
+<p>伺服器或邊緣代理回應了 429：請求過多。</p>
+<p><strong>處理方式：</strong>稍後再試。</p>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CorrectIP</span>
+    <a href="./">首頁</a>
+    <a href="https://github.com/imgk/correctip.net/releases">GitHub 發行版本</a>
+    <a href="https://github.com/imgk/correctip-server">伺服器原始碼</a>
+    <a href="https://github.com/imgk/correctip-client">用戶端原始碼</a>
+    <a href="https://www.rfc-editor.org/rfc/rfc9484">RFC 9484</a>
+    <a href="https://caddyserver.com">Caddy</a>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

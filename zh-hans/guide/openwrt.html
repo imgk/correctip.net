@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 OpenWrt 路由器上使用 CorrectIP · CorrectIP</title>
+<meta name="description" content="在 OpenWrt 路由器上安装 CorrectIP，让家庭网络中选定的流量经过隧道。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://correctip.net/zh-hans/guide/openwrt.html">
+<link rel="alternate" hreflang="en" href="https://correctip.net/guide/openwrt.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://correctip.net/zh-hans/guide/openwrt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://correctip.net/zh-hant/guide/openwrt.html">
+<link rel="alternate" hreflang="x-default" href="https://correctip.net/guide/openwrt.html">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../"><img src="../../img/icon.svg" alt="" width="28" height="28"><span class="name">CorrectIP</span></a>
+    <nav aria-label="主导航">
+      <a class="wide" href="../#features">功能</a>
+      <a class="wide" href="../#apps">应用</a>
+      <a class="mid" href="../docs.html">快速入门</a>
+      <a href="../downloads.html">下载</a>
+      <a class="wide" href="https://github.com/imgk/correctip.net">GitHub</a>
+      <details class="lang">
+        <summary title="语言" aria-label="语言：简体中文"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>简体中文</span></summary>
+        <ul>
+          <li><a href="../../guide/openwrt.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="openwrt.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li>
+          <li><a href="../../zh-hant/guide/openwrt.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </details>
+      <button class="theme" id="theme" type="button" hidden>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="login" href="https://login.correctip.net/">登录</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc guide">
+<div class="wrap">
+
+<p class="crumbs"><a href="../docs.html">快速入门</a></p>
+<h1>在 OpenWrt 路由器上使用 CorrectIP</h1>
+<p class="lead">一个软件包和路由器网页界面 LuCI 中的一个页面：路由器维持隧道，它的规则为路由器后面的每台设备选择整个家庭网络中哪些流量经过隧道。</p>
+<figure class="shot">
+  <img src="../../img/zh-hans/openwrt.png" width="1200" height="605" alt="OpenWrt 路由器上的 CorrectIP 页面：两条隧道，home 已连接，以及它的状态">
+  <figcaption>LuCI 中的<em>服务 → CorrectIP</em>：隧道和已启用隧道的状态。</figcaption>
+</figure>
+<nav class="toc" aria-label="本页内容">
+  <ol>
+    <li><a href="#install">安装</a></li>
+    <li><a href="#add">添加隧道</a></li>
+    <li><a href="#connect">连接</a></li>
+    <li><a href="#rules">哪些流量经过隧道</a></li>
+    <li><a href="#settings">值得了解的设置</a></li>
+    <li><a href="#trouble">连不上时</a></li>
+    <li><a href="#remove">卸载</a></li>
+  </ol>
+</nav>
+
+<h2 id="install">1. 安装</h2>
+<p>适用于 OpenWrt 25.12，支持的架构列在<a href="../downloads.html#openwrt">下载</a>页面上。每个架构对应一个软件源：在路由器上添加一次它的密钥和网址，之后路由器就用 <code>apk</code> 安装这些软件包及其更新。网址中包含路由器自己的架构（<code>/etc/apk/arch</code>）。通过 SSH 登录路由器，以 root 身份运行：</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code>feed=https://imgk.github.io/correctip.net/openwrt/$(cat /etc/apk/arch)
+wget -O /etc/apk/keys/correctip.pem $feed/correctip.pem
+echo $feed/packages.adb &gt;&gt; /etc/apk/repositories.d/customfeeds.list
+apk update
+apk add correctip luci-app-correctip</code></pre></div>
+<p>如需中文页面，请再添加 <code>luci-i18n-correctip-zh-cn</code>（简体）或 <code>luci-i18n-correctip-zh-tw</code>（繁体）。软件包会带上它需要的组件：<code>dnsmasq-full</code>、<code>nftables</code>、<code>firewall4</code> 和 <code>kmod-tun</code>。</p>
+
+<h2 id="add">2. 添加隧道</h2>
+<p>隧道需要它的配置：服务器的地址、路由器在服务器上的名称（<code>Client</code>）和它的密码。如果你自己运行服务器，<code>correctip-server setup</code> 会为每台设备输出一份配置（见<a href="../docs.html#server">你自己的服务器</a>）；否则由运行服务器的人给你。</p>
+<ol>
+  <li>在 LuCI 中打开<b class="sys">服务</b> → <b class="ui">CorrectIP</b>。它的页面是<b class="ui">隧道</b>、<b class="ui">连接列表</b>、<b class="ui">规则</b>和<b class="ui">日志</b>。</li>
+  <li>在<b class="ui">隧道</b>页面，在列表下方输入一个名称（1 到 11 个 a-z、0-9 和 _；它的设备是 <code>cip-名称</code>），然后点击<b class="ui">添加隧道</b>。</li>
+  <li>在表单中，把配置粘贴到<b class="ui">导入配置</b>：它会填好<b class="ui">服务器网址</b>、<b class="ui">客户端</b>和<b class="ui">密码</b>。也可以手动填写。</li>
+  <li>勾选<b class="ui">已启用</b>，然后点击<b class="sys">保存并应用</b>。</li>
+</ol>
+
+<h2 id="connect">3. 连接</h2>
+<p>已启用的隧道会立即连接，每次路由器启动时也会重新连接。同一时间只启用一条隧道：启用一条会停用其他隧道。它在<b class="ui">隧道</b>页面上的那一行显示它的状态（<b class="ui">已连接</b>）、地址、网络、服务器和使用的协议（HTTP/3，或在 UDP 不通时使用 HTTP/2），以及流量。</p>
+
+<h2 id="rules">哪些流量经过隧道</h2>
+<p><b class="ui">规则</b>页面选择家庭网络中哪些流量经过<b class="ui">已启用的隧道</b>；其余流量直接出去。隧道断开时，规则发往隧道的流量会被丢弃，而不是直接发出。</p>
+<ul>
+  <li><b class="ui">IP 地址和前缀</b>：地址和网络，例如 <code>91.108.4.0/22</code>。</li>
+  <li><b class="ui">域名</b>：域名，包括它们的子域名，例如 <code>example.org</code>。它们的地址通过隧道，向那里填写的<b class="ui">DNS 服务器</b>查询。</li>
+  <li><b class="ui">使用 gfwlist</b>：同时使用 gfwlist 中的域名，每周通过隧道更新。</li>
+  <li><b class="ui">规则也适用于路由器自身</b>：路由器自己的流量也遵循规则；关闭时，只有局域网的流量遵循规则。</li>
+  <li><b class="ui">直连</b>：绝不经过隧道的地址和域名。</li>
+</ul>
+<p>隧道自己的网络总是经过隧道。更改后请点击<b class="sys">保存并应用</b>。</p>
+
+<h2 id="settings">值得了解的设置</h2>
+<ul>
+  <li>隧道表单中的<b class="ui">隧道未连接时阻止隧道外的流量</b>：隧道断开时，规则发往隧道的流量会被拒绝，而不是被丢弃。</li>
+  <li><b class="ui">共享本路由器的局域网</b>：在网络管理员批准其子网后，网络中的其他设备可以通过这台路由器访问家庭网络。</li>
+  <li><b class="ui">打开完整界面</b>在浏览器中打开应用的窗口：状态、连接、配置、规则、诊断和日志。请先在<b class="ui">网页界面</b>下打开它。</li>
+  <li><b class="ui">隧道</b>页面上的<b class="ui">检查更新</b>每天向 GitHub 询问一次是否有更新的 CorrectIP，并在页面上提示。更新通过 <code>apk update &amp;&amp; apk upgrade</code> 或 LuCI 的<b class="sys">软件包</b>页面获取。</li>
+</ul>
+
+<h2 id="trouble">连不上时</h2>
+<ul>
+  <li><b class="ui">日志</b>页面显示隧道和规则的消息，最新的在最后。</li>
+  <li>通过 SSH，<code>correctip status -socket /var/run/correctip.sock</code> 显示隧道的状态。</li>
+  <li>软件包中的 <code>correctip</code> 无需隧道，就能从路由器检查服务器并指出问题所在：<code>correctip diag doctor https://vpn.example.com</code>。<a href="../diag.html">诊断连接</a>解释了每个错误代码。</li>
+</ul>
+
+<h2 id="remove">卸载</h2>
+<p>取消勾选<b class="ui">已启用</b>即可停止隧道。要删除 CorrectIP：<code>apk del luci-app-correctip correctip</code>（如果添加了中文软件包，也一并删除）。</p>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CorrectIP</span>
+    <a href="../">首页</a>
+    <a href="https://github.com/imgk/correctip.net/releases">GitHub 发布页</a>
+    <a href="https://github.com/imgk/correctip-server">服务器源码</a>
+    <a href="https://github.com/imgk/correctip-client">客户端源码</a>
+    <a href="https://www.rfc-editor.org/rfc/rfc9484">RFC 9484</a>
+    <a href="https://caddyserver.com">Caddy</a>
+  </div>
+</footer>
+
+<script src="../../site.js"></script>
+</body>
+</html>

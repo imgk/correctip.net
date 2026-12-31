@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 Windows 上使用 CorrectIP · CorrectIP</title>
+<meta name="description" content="在 Windows 上安装 CorrectIP，添加隧道、连接，并选择哪些流量经过隧道。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://correctip.net/zh-hans/guide/windows.html">
+<link rel="alternate" hreflang="en" href="https://correctip.net/guide/windows.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://correctip.net/zh-hans/guide/windows.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://correctip.net/zh-hant/guide/windows.html">
+<link rel="alternate" hreflang="x-default" href="https://correctip.net/guide/windows.html">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../"><img src="../../img/icon.svg" alt="" width="28" height="28"><span class="name">CorrectIP</span></a>
+    <nav aria-label="主导航">
+      <a class="wide" href="../#features">功能</a>
+      <a class="wide" href="../#apps">应用</a>
+      <a class="mid" href="../docs.html">快速入门</a>
+      <a href="../downloads.html">下载</a>
+      <a class="wide" href="https://github.com/imgk/correctip.net">GitHub</a>
+      <details class="lang">
+        <summary title="语言" aria-label="语言：简体中文"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>简体中文</span></summary>
+        <ul>
+          <li><a href="../../guide/windows.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="windows.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li>
+          <li><a href="../../zh-hant/guide/windows.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </details>
+      <button class="theme" id="theme" type="button" hidden>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="login" href="https://login.correctip.net/">登录</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc guide">
+<div class="wrap">
+
+<p class="crumbs"><a href="../docs.html">快速入门</a></p>
+<h1>在 Windows 上使用 CorrectIP</h1>
+<p class="lead">应用位于时钟旁边的通知区域。它背后有一个 Windows 服务负责维持隧道，所以无论应用是否打开，隧道都会保持连接。</p>
+<figure class="shot">
+  <img src="../../img/zh-hans/windows.png" width="838" height="510" alt="Windows 上的 CorrectIP 窗口：两条隧道，home 已连接，以及它的状态">
+  <figcaption>Win32 版本的窗口：左边是隧道，右边是所选隧道的标签页。</figcaption>
+</figure>
+<nav class="toc" aria-label="本页内容">
+  <ol>
+    <li><a href="#install">安装</a></li>
+    <li><a href="#add">添加隧道</a></li>
+    <li><a href="#connect">连接</a></li>
+    <li><a href="#rules">哪些流量经过隧道</a></li>
+    <li><a href="#settings">值得了解的设置</a></li>
+    <li><a href="#trouble">连不上时</a></li>
+    <li><a href="#remove">卸载</a></li>
+  </ol>
+</nav>
+
+<h2 id="install">1. 安装</h2>
+<p>Windows 上有同一个应用的两个版本，任选其一。<strong>Win32</strong> 版本是一个程序 <code>CorrectIP.exe</code>。<strong>WinUI</strong> 版本 <code>CorrectIPGUI.exe</code> 采用 Windows 11 的外观，支持浅色和深色，需要微软的 Windows App Runtime 2.7 或更高版本：缺少运行时时，它会打开微软的下载页面。两个版本的标签页和按钮相同；WinUI 版本把<b class="ui">隧道</b>、<b class="ui">日志</b>和<b class="ui">设置</b>放在左侧的窗格中。</p>
+<ol>
+  <li>在<a href="../downloads.html#windows">下载</a>页面，下载你所选版本的 zip：64 位（x64），或用于 ARM 版 Windows 的 ARM。把它解压到一个单独的文件夹。</li>
+  <li>运行 <code>CorrectIP.exe</code>（或 <code>CorrectIPGUI.exe</code>）。该应用尚未经过微软签名：如果 SmartScreen 提示<b class="sys">Windows 已保护你的电脑</b>，请选择<b class="sys">更多信息</b>，然后选择<b class="sys">仍要运行</b>。</li>
+  <li>窗口会提示 CorrectIP 服务未运行。点按<b class="ui">安装服务…</b>，并允许 Windows 以管理员身份运行它。此后服务随 Windows 启动。</li>
+</ol>
+<figure class="shot">
+  <img src="../../img/zh-hans/winui.png" width="940" height="560" alt="WinUI 版本的 CorrectIP：两条隧道，home 已连接，以及它的状态">
+  <figcaption>WinUI 版本：同样的隧道和标签页。</figcaption>
+</figure>
+
+<h2 id="add">2. 添加隧道</h2>
+<p>隧道需要它的配置：一个小文本文件，写有服务器的地址、本设备在服务器上的名称（<code>Client</code>）和它的密码。如果你自己运行服务器，<code>correctip-server setup</code> 会为每台设备输出一份配置及其二维码（见<a href="../docs.html#server">你自己的服务器</a>）；否则由运行服务器的人给你。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code>[Server]
+URL = https://vpn.example.com
+Client = laptop
+Password = s3cret</code></pre></div>
+<ul>
+  <li><strong>从文件添加：</strong>右键点按 CorrectIP 图标，选择<b class="ui">导入隧道…</b>，选取一个或多个 <code>.conf</code> 文件。文件名（去掉 <code>.conf</code>）就是隧道的名称。</li>
+  <li><strong>粘贴添加：</strong>选择<b class="ui">添加隧道…</b>。在<b class="ui">添加隧道</b>窗口中填写名称（<b class="ui">名称：</b>），把配置粘贴到文本框中；如果文本中没有密码，在<b class="ui">密码：</b>中输入密码，然后点按<b class="ui">保存</b>。</li>
+</ul>
+<p>密码由服务加密保管，此后不再显示。窗口中隧道列表下方的<b class="ui">添加…</b>和<b class="ui">导入…</b>按钮作用相同。</p>
+
+<h2 id="connect">3. 连接</h2>
+<p>在图标的菜单中，每条隧道都有自己的子菜单：<b class="ui">连接</b>和<b class="ui">断开</b>。在窗口中选择隧道，点按其<b class="ui">状态</b>标签页上的<b class="ui">连接</b>，随后会显示：</p>
+<ul>
+  <li><b class="ui">状态</b>：已连接，以及使用的协议：HTTP/3，或在 UDP 不通时使用 HTTP/2。应用会同时尝试两者，使用先连上的那个。</li>
+  <li><b class="ui">开始于</b>、<b class="ui">服务器</b>和<b class="ui">流量</b>：何时连上的、服务器的地址，以及到目前为止的流量。</li>
+  <li><b class="ui">地址</b>、<b class="ui">网络</b>和<b class="ui">DNS（服务器提供）</b>：服务器分配给这台电脑的内容。</li>
+</ul>
+<p>如果连接中断，隧道仍然保留，它的流量会被丢弃，直到重新连上：期间没有流量会绕过隧道。隧道子菜单中的<b class="ui">服务启动时连接</b>让它在每次 Windows 启动时连接。</p>
+
+<h2 id="rules">哪些流量经过隧道</h2>
+<p><b class="ui">规则</b>标签页为每个目的地决定：经过隧道，还是直接出去。每条规则是一个前缀（<code>10.20.0.0/16</code>，或一个地址）及其<b class="ui">动作</b>：<b class="ui">代理</b>（经过隧道）或<b class="ui">直连</b>。无论顺序如何，包含该目的地的最长前缀生效。最后一行<b class="ui">其余流量都经过隧道</b>是兜底规则：取消勾选后，只有规则中的前缀经过隧道。</p>
+<ul>
+  <li>在列表中右键点按可以添加规则（<b class="ui">添加规则</b>）、删除所选规则或设置它们的动作。双击某个前缀，或选中后按 F2 或 Enter 键，即可修改它；动作一栏是一个菜单。</li>
+  <li><b class="ui">载入 IP 列表…</b>从文件、https 网址或某个默认列表加载一组前缀，并统一设置一个动作；<b class="ui">载入规则…</b>合并一个规则文件。</li>
+  <li>私有地址段（<code>10.0.0.0/8</code>、<code>192.168.0.0/16</code> 等）一开始都是<b class="ui">直连</b>，所以本地网络仍然可以访问。把某个地址段设为<b class="ui">代理</b>，就能访问服务器背后的私有网络。</li>
+  <li>有些行是 CorrectIP 自己添加的，不能更改：服务器的地址和本设备自己的网络（直连），隧道的网络及其 DNS 服务器（经过隧道）。</li>
+</ul>
+<p>每次更改都会立即保存，隧道连接时也一样。能经过隧道的范围受服务器通告的路由限制（<b class="ui">状态</b>上的<b class="ui">服务器通告的路由</b>）：超出范围的规则不会被添加，并给出提示；加载的列表中超出范围的前缀会被略过。服务器不再路由的规则会保留，标为<b class="ui">服务器不路由</b>，它的流量会被阻止，绝不会绕过隧道发出。隧道连通时，设备使用服务器提供的 DNS 服务器（<b class="ui">DNS（服务器提供）</b>）。</p>
+
+<h2 id="settings">值得了解的设置</h2>
+<ul>
+  <li>图标菜单中的<b class="ui">登录时启动</b>让应用在你登录 Windows 时在通知区域中启动。</li>
+  <li>在隧道的<b class="ui">编辑…</b>窗口（<b class="ui">配置</b>标签页）中把<b class="ui">锁定：</b>设为<b class="ui">开</b>，隧道未连接时会阻止隧道之外的所有流量：适用于承载全部流量的隧道。</li>
+  <li><b class="ui">连接列表</b>按应用列出此刻经过隧道的连接，并可以关闭某个连接。</li>
+  <li><b class="ui">设置</b>标签页：<b class="ui">检查更新</b>每天向 GitHub 询问一次是否有更新的 CorrectIP；<b class="ui">立即检查</b>立即询问，<b class="ui">下载</b>打开新版本的文件。不会自动更新：把新版本解压覆盖旧版本，然后在菜单中选择<b class="ui">更新服务…</b>。</li>
+  <li>应用支持英语、简体中文和繁体中文，跟随 Windows 的显示语言。</li>
+</ul>
+
+<h2 id="trouble">连不上时</h2>
+<ul>
+  <li><b class="ui">状态</b>会显示<b class="ui">上次错误</b>和<b class="ui">下次重试</b>。</li>
+  <li><b class="ui">诊断</b>标签页：<b class="ui">检查网络</b>在隧道之外检查这个网络：服务器看到的本设备、与服务器的握手，以及路由器的端口映射。<b class="ui">Ping</b>位于本设备能直接连到的每台网络设备旁边，测量到它的 ping。</li>
+  <li><b class="ui">日志</b>标签页（菜单中的<b class="ui">显示日志…</b>）记录了发生的事情；<b class="ui">保存…</b>把它写入文件以便分享。日志中含有地址、名称和域名。</li>
+  <li>在酒店或机场需要登录的 Wi-Fi 上，应用会显示<b class="ui">此 Wi-Fi 需要登录</b>：<b class="ui">登录</b>让浏览器在五分钟内可以打开登录页面。</li>
+</ul>
+<p>在终端里，<a href="command-line.html"><code>correctip</code> 命令</a>无需应用或隧道，就能从这台电脑检查服务器并指出问题所在：<code>correctip diag doctor home.conf</code>。<a href="../diag.html">诊断连接</a>解释了它的每个错误代码。</p>
+
+<h2 id="remove">卸载</h2>
+<p>在图标的菜单中选择<b class="ui">卸载服务…</b>（WinUI 版本中是<b class="ui">设置</b>页面上的<b class="ui">卸载</b>），然后选择<b class="ui">退出</b>，并删除应用所在的文件夹。隧道的配置会保留，供以后再次安装时使用。</p>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CorrectIP</span>
+    <a href="../">首页</a>
+    <a href="https://github.com/imgk/correctip.net/releases">GitHub 发布页</a>
+    <a href="https://github.com/imgk/correctip-server">服务器源码</a>
+    <a href="https://github.com/imgk/correctip-client">客户端源码</a>
+    <a href="https://www.rfc-editor.org/rfc/rfc9484">RFC 9484</a>
+    <a href="https://caddyserver.com">Caddy</a>
+  </div>
+</footer>
+
+<script src="../../site.js"></script>
+</body>
+</html>

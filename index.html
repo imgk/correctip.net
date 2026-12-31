@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorrectIP: a VPN on a standard secure link</title>
+<meta name="description" content="CorrectIP is a VPN on CONNECT-IP (RFC 9484) over HTTP/3, HTTP/2 and HTTP/1.1, with apps for Windows, macOS, Linux, Android, iPhone and OpenWrt. Use our servers, or run your own.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://correctip.net/">
+<link rel="alternate" hreflang="en" href="https://correctip.net/">
+<link rel="alternate" hreflang="zh-Hans" href="https://correctip.net/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://correctip.net/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://correctip.net/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./"><img src="img/icon.svg" alt="" width="28" height="28"><span class="name">CorrectIP</span></a>
+    <nav aria-label="Main">
+      <a class="wide" href="#features">Features</a>
+      <a class="wide" href="#apps">Apps</a>
+      <a class="mid" href="docs.html">Get started</a>
+      <a href="downloads.html">Downloads</a>
+      <a class="wide" href="https://github.com/imgk/correctip.net">GitHub</a>
+      <details class="lang">
+        <summary title="Language" aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span></summary>
+        <ul>
+          <li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </details>
+      <button class="theme" id="theme" type="button" hidden>
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <a class="login" href="https://login.correctip.net/">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A VPN on a standard secure link.</h1>
+      <p class="lead">CorrectIP carries your devices' traffic inside an ordinary HTTPS connection,
+        over HTTP/3, HTTP/2 or HTTP/1.1. Use our servers, or run your own.</p>
+      <p class="actions">
+        <a class="button" id="download" href="downloads.html">Download</a>
+        <span class="others">
+          <a class="textlink" href="https://login.correctip.net/">Create an account</a>
+          <a class="textlink" href="docs.html">Run your own server</a>
+        </span>
+      </p>
+      <p class="version">Version <span data-version>0.2.1</span>, for <a href="downloads.html">Windows, macOS, Linux, Android and OpenWrt</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <dl class="facts">
+      <div><dt>Secure links</dt><dd>The standard CONNECT-IP protocol inside HTTPS: TLS&nbsp;1.3 or QUIC encryption,
+        a certificate from Caddy, a password per device that the server keeps only as a bcrypt hash.</dd></div>
+      <div><dt>HTTP/3 first, with fallbacks</dt><dd>Packets travel as QUIC datagrams over HTTP/3. Where UDP is
+        blocked, the apps fall back to HTTP/2 or HTTP/1.1 over TCP by themselves.</dd></div>
+      <div><dt>Private networks</dt><dd>Every device keeps fixed IPv4 and IPv6 addresses and can reach the others.
+        Several networks on one server stay apart from each other.</dd></div>
+      <div><dt>Device names</dt><dd>Reach a device by its name instead of its address:
+        <code>ssh&nbsp;build@linux</code>. Its full name is <code>linux.home.internal</code>, the device's
+        and the network's.</dd></div>
+      <div><dt>Direct paths between devices</dt><dd>Devices of a network reach each other directly when their
+        routers allow it, and through the server when not: nothing is lost when a direct path fails.</dd></div>
+      <div><dt>Bonjour across a network</dt><dd>Printers, AirPlay, file shares and <code>name.local</code>
+        are found across the network's devices, not only on one LAN.</dd></div>
+      <div><dt>Routes and DNS</dt><dd>The server tells each device what to send through the tunnel and which
+        nameservers to use: a full tunnel, or only the networks you choose.</dd></div>
+      <div><dt>Rules</dt><dd>Choose what goes through the tunnel by address range or from an IP list,
+        and send the rest directly.</dd></div>
+      <div><dt>Kill switch</dt><dd>With a tunnel that carries all traffic, nothing leaves outside it until
+        you disconnect: not while it reconnects, after a network change, or while the app restarts. On
+        iPhone and Android it uses the system's own VPN settings.</dd></div>
+      <div><dt>Apps for every device</dt><dd>Windows, macOS and Linux apps in the tray or menu bar, a
+        command-line client and daemon with the same window in a terminal, OpenWrt routers, iPhone, iPad
+        and Android.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="ways">
+  <div class="wrap">
+    <h2>Two ways to use it</h2>
+    <div class="ways">
+      <div class="way">
+        <h3>Use our servers</h3>
+        <p>Make an account at login.correctip.net with a code; no e-mail address is asked for.
+          Then add your devices and connect.</p>
+        <table class="plans">
+          <thead><tr><th>Plan</th><th>Through our servers</th><th>Devices</th></tr></thead>
+          <tbody>
+            <tr><td>Free</td><td>10 GB a month</td><td>8</td></tr>
+            <tr><td>Personal</td><td>200 GB a month</td><td>16</td></tr>
+            <tr><td>Team</td><td>1 TB a month</td><td>128</td></tr>
+          </tbody>
+        </table>
+        <p class="plan-extra">Team also has:</p>
+        <ul class="needs">
+          <li><strong>Log-on:</strong> give a device to a person by their work e-mail address, and it
+            connects only after they sign in with your company's sign-in (OpenID Connect), again after
+            the hours you choose.</li>
+          <li><strong>Access rules:</strong> choose who reaches what inside the network, such as the
+            file server only from the laptops, or SSH on the build machine from two devices.</li>
+          <li><strong>AI:</strong> connect Claude, or another app that speaks MCP, to your account: add
+            <code>https://login.correctip.net/mcp</code> as a connector and sign in. It reads your
+            networks, devices and usage, and asks you in the app before it changes anything, except the
+            kinds of change you let it make alone.</li>
+        </ul>
+        <a class="textlink" href="https://login.correctip.net/">Create an account</a>
+      </div>
+      <div class="way">
+        <h3>Run your own</h3>
+        <p>The server is one program, Caddy with the VPN module, built from its source on a Linux
+          machine of yours. The same apps connect to it.</p>
+        <ul class="needs">
+          <li>A Linux host with a public address and a domain name</li>
+          <li>TCP and UDP port 443 open</li>
+          <li>Git and Go to build it</li>
+        </ul>
+        <a class="textlink" href="docs.html">Get started</a>
+      </div>
+    </div>
+    <div class="company">
+      <h3>For companies</h3>
+      <p>The whole service can run on your company's own machines: the servers, and the manager that
+        keeps your devices and networks, with room for more devices and more networks than a plan
+        gives. Paid support comes from CorrectIP's developer: setting it up, upgrades, and help when
+        something breaks.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <h2>How a connection works</h2>
+    <p class="sub">A device opens an HTTPS connection to the server, asks for an IP tunnel with CONNECT-IP,
+      and from then on its packets travel inside that connection.</p>
+    <figure class="diagram">
+      <!-- shared by both diagrams: not in one that is hidden -->
+      <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" class="d-head"/>
+          </marker>
+        </defs>
+      </svg>
+      <svg class="wide-only" viewBox="0 0 880 300" role="img" aria-labelledby="dg-title dg-desc">
+        <title id="dg-title">A secure link</title>
+        <desc id="dg-desc">A laptop and a phone connect to vpn.example.com over TLS 1.3 or QUIC with CONNECT-IP.
+          The server sends their traffic to the internet through its TUN device and NAT, and forwards packets
+          between the two devices.</desc>
+        <!-- devices -->
+        <g class="d-box">
+          <rect x="20" y="40" width="170" height="78" rx="12"/>
+          <rect x="20" y="182" width="170" height="78" rx="12"/>
+        </g>
+        <text x="105" y="74" class="d-title">Laptop</text>
+        <text x="105" y="98" class="d-small">10.89.0.10</text>
+        <text x="105" y="216" class="d-title">Phone</text>
+        <text x="105" y="240" class="d-small">10.89.0.11</text>
+        <!-- links -->
+        <path d="M190 79 C 260 79, 280 130, 350 140" class="d-link" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <path d="M190 221 C 260 221, 280 170, 350 160" class="d-link" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <text x="270" y="66" class="d-label">HTTP/3 · QUIC</text>
+        <text x="270" y="252" class="d-label">HTTP/2 · TLS 1.3</text>
+        <!-- server -->
+        <rect x="350" y="70" width="230" height="160" rx="14" class="d-server"/>
+        <text x="465" y="104" class="d-title">vpn.example.com</text>
+        <text x="465" y="126" class="d-small">Caddy + CorrectIP</text>
+        <rect x="375" y="144" width="180" height="30" rx="8" class="d-chip"/>
+        <text x="465" y="164" class="d-small">CONNECT-IP</text>
+        <rect x="375" y="184" width="180" height="30" rx="8" class="d-chip"/>
+        <text x="465" y="204" class="d-small">TUN · NAT</text>
+        <!-- internet -->
+        <path d="M582 150 H 678" class="d-link" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <ellipse cx="770" cy="150" rx="88" ry="58" class="d-box"/>
+        <text x="770" y="146" class="d-title">Internet</text>
+        <text x="770" y="168" class="d-small">or your networks</text>
+      </svg>
+      <svg class="narrow-only" viewBox="0 0 360 560" role="img" aria-labelledby="dg-title">
+        <g class="d-box">
+          <rect x="10" y="10" width="160" height="74" rx="12"/>
+          <rect x="190" y="10" width="160" height="74" rx="12"/>
+        </g>
+        <text x="90" y="42" class="d-title">Laptop</text>
+        <text x="90" y="66" class="d-small">10.89.0.10</text>
+        <text x="270" y="42" class="d-title">Phone</text>
+        <text x="270" y="66" class="d-small">10.89.0.11</text>
+        <path d="M90 86 V 190" class="d-link" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <path d="M270 86 V 190" class="d-link" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <text x="98" y="142" class="d-label" style="text-anchor:start">HTTP/3</text>
+        <text x="262" y="142" class="d-label" style="text-anchor:end">HTTP/2</text>
+        <rect x="30" y="192" width="300" height="170" rx="14" class="d-server"/>
+        <text x="180" y="228" class="d-title">vpn.example.com</text>
+        <text x="180" y="252" class="d-small">Caddy + CorrectIP</text>
+        <rect x="70" y="270" width="220" height="32" rx="8" class="d-chip"/>
+        <text x="180" y="291" class="d-small">CONNECT-IP</text>
+        <rect x="70" y="312" width="220" height="32" rx="8" class="d-chip"/>
+        <text x="180" y="333" class="d-small">TUN · NAT</text>
+        <path d="M180 364 V 440" class="d-link" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <ellipse cx="180" cy="496" rx="110" ry="54" class="d-box"/>
+        <text x="180" y="492" class="d-title">Internet</text>
+        <text x="180" y="516" class="d-small">or your networks</text>
+      </svg>
+      <figcaption>
+        <ol>
+          <li>The app connects to <code>https://vpn.example.com</code>: HTTP/3 over QUIC, or HTTP/2 and HTTP/1.1 over TLS&nbsp;1.3.</li>
+          <li>It logs in and asks for a tunnel with CONNECT-IP (RFC 9484); the server gives it its addresses and routes.</li>
+          <li>Packets travel inside the encrypted connection. The server forwards them between devices, or out to the internet through its TUN device and NAT.</li>
+        </ol>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2>Apps for every device</h2>
+    <p class="sub">The same configuration file works everywhere.</p>
+    <div class="platforms">
+      <div class="desktop">
+        <figure class="shot">
+          <a href="guide/windows.html"><img src="img/windows.png" width="838" height="510" loading="lazy" alt="The CorrectIP app on Windows: two tunnels, home connected, and its status"></a>
+          <figcaption><strong><a href="guide/windows.html">Windows</a>, <a href="guide/macos.html">macOS</a>, <a href="guide/linux.html">Linux</a></strong>The tunnels in the tray or menu bar; a window for
+            status, logs, rules and settings. A background service holds the tunnels.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="guide/openwrt.html"><img src="img/openwrt.png" width="1200" height="605" loading="lazy" alt="The CorrectIP page on an OpenWrt router: two tunnels, home connected, and its status"></a>
+          <figcaption><strong><a href="guide/openwrt.html">OpenWrt</a></strong>A package and a LuCI page, so the router carries the whole
+            home network.</figcaption>
+        </figure>
+      </div>
+      <div class="phones">
+        <figure class="shot">
+          <a href="guide/iphone.html"><img src="img/iphone.png" width="600" height="1192" loading="lazy" alt="CorrectIP on an iPhone: two tunnels, home connected, and its status under the list"></a>
+          <figcaption><strong><a href="guide/iphone.html">iPhone and iPad</a></strong>Add a tunnel from its configuration; the active
+            tunnel's status right under the list.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="guide/android.html"><img src="img/android.png" width="600" height="1192" loading="lazy" alt="CorrectIP on Android: two tunnels, home connected, and its status under the list"></a>
+          <figcaption><strong><a href="guide/android.html">Android</a></strong>The same app for phones and tablets, with rules and the
+            live status.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="nodesk">
+      <h3>Without a desktop</h3>
+      <div class="nodesk-ways">
+        <p><strong><a href="guide/command-line.html">In a terminal</a></strong><code>correctip tui</code> is the apps' window in a terminal: the
+          tunnels, their status and connections, editing, import, rules and logs. For a server, an SSH
+          session or a router.</p>
+        <p><strong>In a browser</strong><code>correctip web</code> shows the same window as a web page, on a
+          local address opened with a one-time key; from another computer, through an SSH tunnel. On
+          OpenWrt, LuCI's Open the full UI button opens it, and it can be served on the LAN.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="band">
+  <div class="wrap">
+    <h2>Run your own server in three steps</h2>
+    <ol class="steps">
+      <li>
+        <h3>Build the server</h3>
+        <p>Build it from <a href="https://github.com/imgk/correctip-server">its source</a>: Caddy with the VPN module, one program.</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/imgk/correctip-server
+cd correctip-server
+CGO_ENABLED=0 go build -trimpath -o correctip-server ./cmd/correctip-server
+sudo install correctip-server /usr/local/bin/</code></pre></div>
+      </li>
+      <li>
+        <h3>Set it up</h3>
+        <p>One command writes its configuration, with a login for each device, and starts it. Caddy gets the certificate.</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo correctip-server setup --domain vpn.example.com --device laptop --device phone</code></pre></div>
+        <p>It prints each device's configuration and a QR code of it.</p>
+      </li>
+      <li>
+        <h3>Connect</h3>
+        <p>Scan the QR code or import the file in the app and switch the tunnel on. On a server or a
+          router, the command-line client does the same:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo correctip /etc/correctip/laptop.conf</code></pre></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="status" class="status">
+  <div class="wrap">
+    <h2>Status: experimental</h2>
+    <p>The server is built on Caddy's <code>master</code> branch (HTTP/3 datagrams come in Caddy 2.12).
+      Servers with a TUN device run on Linux. Read the
+      <a href="docs.html#limitations">limitations</a> before you rely on it.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CorrectIP</span>
+    <a href="downloads.html">Downloads</a>
+    <a href="https://github.com/imgk/correctip.net/releases">GitHub releases</a>
+    <a href="https://github.com/imgk/correctip-server">Server source</a>
+    <a href="https://github.com/imgk/correctip-client">Client source</a>
+    <a href="https://www.rfc-editor.org/rfc/rfc9484">RFC 9484</a>
+    <a href="https://caddyserver.com">Caddy</a>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
